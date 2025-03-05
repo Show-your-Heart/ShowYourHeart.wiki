@@ -1,4 +1,5 @@
-Github provides a size system to classify tasks. 
+# Estimation
+In order to decide what are the tasks that can be done on each iteration, we need to estimate them using Github size classification.
 
 For this project, we have agreed that the time equivalence of the size is:
 * XS: less than 2 hours
