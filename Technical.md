@@ -51,7 +51,7 @@ $ docker exec showyourheart-db createdb -U showyourheart showyourheart
 Make sure you have the right variables set in your .env file.
 
 ```
-$  cat /home/user/file-name.sql | docker exec -i showyourheart-db psql -U showyourheart showyourheart
+$ cat /home/user/file-name.sql | docker exec -i showyourheart-db psql -U showyourheart showyourheart
 ```
 
 6. Start the Django app and db container:
