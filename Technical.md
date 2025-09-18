@@ -29,10 +29,11 @@ docker exec "showyourheart-db" pg_dump -U "showyourheart" "showyourheart" > "sho
 scp user@showyourheart-test.devs.coop:/home/django/ShowYourHeart/docker/file-name.sql .    
 ```
 
-2. Stop the Django app container:
+2. Stop the Django app container and start the db container:
 
 ```
 docker stop showyourheart-app
+docker start showyourheart-db
 ```
 
 3. Drop the database:
