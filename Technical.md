@@ -26,7 +26,7 @@ docker exec "showyourheart-db" pg_dump -U "showyourheart" "showyourheart" > "sho
 1. Copy the dump from the server
 
 ```
-scp user@showyourheart-test.devs.coop:/home/django/ShowYourHeart/docker/file-name.sql .    
+scp <user>@showyourheart-test.devs.coop:/home/django/ShowYourHeart/docker/file-name.sql .    
 ```
 
 2. Stop the Django app container and start the db container:
