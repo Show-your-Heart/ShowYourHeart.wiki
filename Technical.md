@@ -16,7 +16,7 @@ sudo su - django
 
 3. Go to project folder
 ```
-cd /home/django/ShowYourHeart/docker
+cd ShowYourHeart/docker
 ```
 
 4. Create the dump:
