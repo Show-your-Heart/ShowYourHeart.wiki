@@ -28,7 +28,7 @@ docker exec "showyourheart-db" pg_dump -U "showyourheart" "showyourheart" > "sho
 
 ## Restore backup locally
 
-1. Copy the dump from the server
+1. Open a terminal locally and copy the dump from the server
 
 ```
 scp <user>@showyourheart-test.devs.coop:/home/django/ShowYourHeart/docker/file-name.sql .    
