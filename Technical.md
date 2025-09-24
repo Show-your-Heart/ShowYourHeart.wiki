@@ -44,13 +44,13 @@ docker start showyourheart-db
 3. Drop the database:
 
 ```
-docker exec showyourheart-db dropdb -U showyourheart showyourheart
+docker exec showyourheart-db dropdb -U postgres showyourheart
 ```
 
 4. Create the new DB:
 
 ```
-docker exec showyourheart-db createdb -U showyourheart showyourheart
+docker exec showyourheart-db createdb -U postgres showyourheart
 ```
 
 5. Restore the dump in the new DB. 
