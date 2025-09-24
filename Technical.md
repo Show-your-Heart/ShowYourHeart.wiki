@@ -54,12 +54,12 @@ docker exec <docker-db-container> createdb -U <db-user> <db-name>
 ```
 
 5. Restore the dump in the new DB. 
-Make sure you have the right variables set in your .env file.
 
 ```
 cat /home/user/file-name.sql | docker exec -i <docker-db-container> psql -U <db-user> <db-name>
 ```
-6.
+
+6.Make sure you have the right variables set in your .env file.
 ```
 DB_USER=<db-user>
 DB_NAME=<db-name>
