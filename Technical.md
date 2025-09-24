@@ -44,23 +44,29 @@ docker start showyourheart-db
 3. Drop the database:
 
 ```
-docker exec showyourheart-db dropdb -U postgres showyourheart
+docker exec <docker-db-container> dropdb -U <db-user> <db-name>
 ```
 
 4. Create the new DB:
 
 ```
-docker exec showyourheart-db createdb -U postgres showyourheart
+docker exec <docker-db-container> createdb -U <db-user> <db-name>
 ```
 
 5. Restore the dump in the new DB. 
 Make sure you have the right variables set in your .env file.
 
 ```
-cat /home/user/file-name.sql | docker exec -i showyourheart-db psql -U postgres showyourheart
+cat /home/user/file-name.sql | docker exec -i <docker-db-container> psql -U <db-user> <db-name>
+```
+6.
+```
+DB_USER=<db-user>
+DB_NAME=<db-name>
+DB_HOST=<docker-db-container>
 ```
 
-6. Start the Django app and db container:
+7. Start the Django app and db container:
 
 ```
 docker compose up --build
