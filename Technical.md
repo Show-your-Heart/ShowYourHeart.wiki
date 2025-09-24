@@ -14,7 +14,12 @@ ssh showyourheart-test.devs.coop
 sudo su - django
 ```
 
-3. Create the dump:
+3. Go to project folder
+```
+cd /home/django/ShowYourHeart/docker
+```
+
+4. Create the dump:
 
 ```
 docker exec "showyourheart-db" pg_dump -U "showyourheart" "showyourheart" > "showyourheart-$(date +"%d-%m-%y").sql"
