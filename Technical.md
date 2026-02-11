@@ -129,6 +129,7 @@ Pending features:
 
 - Add support for column-independant units, validation, condition, formula and indicator type
 
+--- 
 
 # Development notes
 
