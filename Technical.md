@@ -130,4 +130,43 @@ Pending features:
 - Add support for column-independant units, validation, condition, formula and indicator type
 
 
+# Development notes
 
+There are several technical considerations that have been taken into account for some frontend features. The purpose of this document is to justify some decisions in order to clarify the meaning of some implementations and ease the change of them without unexpected side-effects.
+
+## Method fields related scripts
+
+### Loading Alpine data structures and stores
+
+We have to make sure that Alpine data structures and stores get initialized once Alpine is ready. When we use HTMX and Alpine is already initialized we can manually define our Alpine.data() or Alpine.store() but if Alpine is not initialized we'll have to use the event listener `alpine:init`.
+
+### Loading Alpine stores data
+
+The scripts:
+
+- indicatorsStore.js
+- surveyStore.js
+
+Define Alpine stores, this scripts need to be initialized after Alpine has initialized and **the initial data is loaded** (the json files that contained the fields initial values, sections data, etc.). This condition has to be met in two different scenarios:
+
+- When the user enters the method fill view, in which case all data is loaded at the same time and therefore we can use an event listener to wait for `alpine:init`.
+- When an admin wants to edit a user's survey, in which case the page and alpine is already initialized but its HTMX the library in charge of loading the initial data. In this scenario we have to manually trigger the store init methods or load the data.
+
+### Initializing Flowbite dynamic components loaded with HTMX
+
+When an HTMX request loads flowbite dynamic components like Tabs, we need to trigger Flowbite's init function for such components, as described in this post: 
+
+https://stackoverflow.com/questions/76051980/flowbite-component-not-working-when-loaded-via-htmx-django-project
+
+This will make Flowbite scan the loaded HTML to find new components and create their instances.
+
+In order to do this we can add a script element at the begining of the page with the following code: 
+
+```js
+htmx.onLoad(function() {
+    initTabs()
+    initModals()
+    //...
+    initiFlowbite() // this would trigger all of the init functions
+})
+```
