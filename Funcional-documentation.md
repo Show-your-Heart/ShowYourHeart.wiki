@@ -1,5 +1,9 @@
 How the app works
 
+## Searching in the admin view caveats
+
+When using the search bar in the admin views there are some important caveats. The current language used in the UI will be used as a filter for searching fields. For example, if we are searching for a method while using Spanish as our configured language, only the Spanish translations of the method's names will be used. The main obstacle here is that if there is no Spanish translation for a method it won't show up in search results while the item will be displayed in the list view with its English translation.
+
 ## Import functionality
 
 ### Translatable fields import
