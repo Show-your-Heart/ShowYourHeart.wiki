@@ -83,11 +83,11 @@ formula: i0001 > 50 ? true : i0001 < 20 ? true : false
 
 In this example the boolean will be true when its bigger than 50 or smaller than 20.
 
-#### Total suffix
+#### 6. Total suffix
 
-#### Group items value access
+#### 7. Group items value access
 
-#### Group rows and columns totals
+#### 8. Group rows and columns totals
 
 
 ### Limitations
