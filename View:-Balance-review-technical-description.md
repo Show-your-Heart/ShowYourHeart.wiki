@@ -133,7 +133,7 @@ In this code we can observe:
 2. The matching event handler `show-modal` that is trigger in a `window` scope
 
 
-### Manage front-end state
+### 4. Manage front-end state
 
 Since we make use of JS scripts, Flowbite and AlpineJS to add interactivity to the app we need to properly manage the state of the front-end on template load. 
 
