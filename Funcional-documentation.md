@@ -95,7 +95,23 @@ formula: i0001_total + i0002_total
 
 #### 7. Group items value access
 
+Supported types: `Integer`,`Decimal`
+
+When using grouped indicators you can use a `GroupItem` suffix to access its value in any expression. For exmaple, if you have a list in `i0001` and `i0002`, both containing a GroupItem with suffix `_apple` you could do: 
+
+```
+formula: i0001_apple + i0002_apple
+```
+
 #### 8. Group rows and columns totals
+
+Supported types: `Integer`,`Decimal`
+
+When using grouped indicators you can use the `GroupItem` and the `total` suffix to access the row/column total in any expression. For exmaple, if you have a table in `i0001` containing a GroupItem with suffix `_apple` in its first group (rows), you could access the row total by doing: 
+
+```
+formula: i0001_apple_total
+```
 
 #### 9. Gendered types (legacy)
 
