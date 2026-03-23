@@ -85,10 +85,27 @@ In this example the boolean will be true when its bigger than 50 or smaller than
 
 #### 6. Total suffix
 
+Supported types: `Integer`,`Decimal`,`IntegerGender`,`DecimalGender`
+
+When using grouped indicators or the legacy gendered types the computed total can be accessed by adding a `_total` suffix to the indicator code in any expression. For exmaple, if you have a list in `i0001` and `i0002` you could do: 
+
+```
+formula: i0001_total + i0002_total
+```
+
 #### 7. Group items value access
 
 #### 8. Group rows and columns totals
 
+#### 9. Gendered types (legacy)
+
+Supported types: `IntegerGender`,`DecimalGender`
+
+There is support for legacy gendered types, Integer and Decimal, although the new grouped indicators are preferred and will be improved over time. Gendered types have three fixed values: `men`, `women` and `nonBinary`. Each of those and its total can be accessed as follows:
+
+```
+formula: i0001_women + i0002_women
+```
 
 ### Limitations
 
