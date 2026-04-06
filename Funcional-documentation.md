@@ -133,6 +133,16 @@ When writing expression keep in mind the following requirements:
 
 ---
 
+## Indicators Sets
+
+Sets allow the user to answer a set of questions for  a non-predefined number of times. Thus, an initial set of indicators is displayed alongside an "Add" button, to create a new instance of the set. The set UI is an accordion to ease the management of the answers. 
+
+### Limitations
+
+Currently there is no support for conditional fields inside indicators sets
+
+---
+
 
 ## Searching in the admin view, caveats
 
