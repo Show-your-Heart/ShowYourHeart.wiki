@@ -113,7 +113,17 @@ When using grouped indicators you can use the `GroupItem` and the `total` suffix
 formula: i0001_apple_total
 ```
 
-#### 9. Gendered types (legacy)
+#### 9. Set indicator instances total
+
+Supported types: `IntegerGender`,`DecimalGender`
+
+If you have defined a set (read next section), in which an integer or decimal indicator is included, you can get the total sum of all the indicator's instances in the set by using the `set` operator: 
+
+```
+formula: i0001_set
+```
+
+#### 10. Gendered types (legacy)
 
 Supported types: `IntegerGender`,`DecimalGender`
 
