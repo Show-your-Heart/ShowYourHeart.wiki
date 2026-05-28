@@ -139,6 +139,7 @@ When writing expression keep in mind the following requirements:
 
 - All the **symbols/operators/codes/values in the expression must be separated** (with a space), example: `i0001 == 2 ? ( i0002 + 3 ) * i0003 : i0004`
 - **Deep circular dependencies will crash** the app. Only first degree circular dependencies are whistled by the app. Example: if i0005 depends on i0003, i0003 depends on i0001 and i0001 depends on i0005, no message will be triggered but the surveys will crash.
+- Decimal numbers are written with a dot, example: `4.20`, don't use a comma.
 
 
 ---
