@@ -5,7 +5,7 @@
 1. Access to the server:
 
 ```
-ssh <your-user>@46.225.106.239 -p36120
+ssh <user>@46.225.106.239 -p36120
 ```
 
 2. Change to the `django` user:
@@ -31,7 +31,7 @@ docker exec "showyourheart-db" pg_dump -U "showyourheart" "showyourheart" > "sho
 1. Open a terminal locally and copy the dump from the server
 
 ```
-scp <user>@showyourheart-test.devs.coop:/home/django/ShowYourHeart/docker/file-name.sql .    
+scp -P 36120 <user>@46.225.106.239:/home/django/ShowYourHeart/docker/file-name.sql .    
 ```
 
 2. Stop the Django app container and start the db container:
