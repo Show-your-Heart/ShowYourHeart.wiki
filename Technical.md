@@ -5,7 +5,7 @@
 1. Access to the server:
 
 ```
-ssh showyourheart-test.devs.coop
+ssh <your-user>@46.225.106.239 -p36120
 ```
 
 2. Change to the `django` user:
