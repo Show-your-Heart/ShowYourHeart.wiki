@@ -87,11 +87,26 @@ There are **3 fields that enable logic between indicators**:
 - Validation
 - Formula (for indirect indicators)
 
-    Important: currently there are no js keywords supported other than the operators. Therefore you cannot use `true`, `if`, etc. in your expressions.
+    Important: currently there are no js keywords supported other than symbol operators and this custom keywords: `val`, `true`, `false`, `and`, `AND`, `&&`, `or`, `OR`, `||`, `null`. Therefore you cannot use other keywords like `if`, `else`, etc. in your expressions.
 
-There are indicators that group a collection of values (lists or tables), e.g. gender indicators. This indicators relay in one or two *group* which are formed by items. When we want to make use of a specific value of a group indicator we'll have to use the unique suffix that group item has. As an example if we want to get the women's value for a n indicator we can use an expression such as: `q0002_women > q0002_men`. Suffixes are unique, user defined and associated with a group item on creation.
+## In-survey indicators update lifecycle
 
-`_total`: the total suffix is reserved and can be used automatically with any group indicator, it'll add all the values of the indicator.
+When a user is filling a survey indicators have to be updated in real time since there are internal dependencies configured with the expressions (condition, formula, validation), therefore surveys state-machines. ShowYourHeart handles this process with the following steps:
+
+1. Update user-edited indicator
+2. Update indicator dependencies
+    2.1 Recursive search of dependencies
+    2.2 Creation of update queue
+    2.3 Sorting of queue taking into account dependencies between indicators
+    2.4 Process update one by one
+
+On the one hand this strategy has one big benefit, it eliminates duplicated calculations when updating dependencies making the update very quick and resource efficient.
+
+On the other hand, the sorting process is non-trivial since there might be deep dependencies between indicators. ShowYourHeart only takes into account first level dependencies, **deep dependencies are not supported**. In theory, deep dependencies might lead to unexpected results since the sorting algorithm might update an indicator before one of its deep dependencies has been updated, providing an incorrect value to the rest of the queue. Please contact us if you find such a scenario or have an alternative approach.
+
+Its also worth noting, **ShowYourHeart will warn admins if first-level dependency circles are created but not if this happens with higher levels of depth** (e.g. i-003 depends on i-002 which depends on i-001 which finally depends on i-003).
+
+
 
 ## Indicators with options
 
