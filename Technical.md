@@ -174,8 +174,8 @@ htmx.onLoad(function() {
 
 # Deploying a new release
 
-1. Update CHANGELOG file usign git-cliff and create a commit in the prod branch with conventional commit type "chore"
-2. Merge or PR from develop to main (you can squash commits)
+1. Update CHANGELOG file usign git-cliff and create a commit in the `develop` branch with conventional commit type "chore"
+2. Merge or PR from `develop` to `main` (you can squash commits)
 3. Create the release version tag in the main branch
-4. Deploy main branch to prod server (documented in the [ShowYourHeart-inventory repo](https://github.com/Show-your-Heart/ShowYourHeart-inventory) )
+4. Deploy `main` branch to prod server (documented in the [ShowYourHeart-inventory repo](https://github.com/Show-your-Heart/ShowYourHeart-inventory) )
 
