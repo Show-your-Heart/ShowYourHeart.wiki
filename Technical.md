@@ -103,31 +103,60 @@ The load of values in indicators with options is handled by the "loadIndicatorRe
 
 ## Group indicators (lists and tables)
 
-Group indicators allow to group related (and otherwise repetitive) indicators in a one. In order to create a group indicator you have to mark the `Is group indicator?` option and assign an existing Group to the indicator.
+Group indicators allow to group related (and otherwise repetitive) indicators in one by defining a list or a table. In order to create a group indicator you have to mark the `Is group indicator?` option and assign one (lists) or two (tables) existing Groups to the indicator.
 
 Currently the only types that are supported for group indicators are: `String`, `Integer` and `Decimal`
 
 ### Features and limitations
 
-The current implementation group related values under one indicator. This design decision has several outcomes:
+The current implementation groups related values under one indicator. This design decision has several outcomes:
 
 PROs:
 
 - The implementation is simple.
 - The UX integration is smooth, list and tables can be generated with a few clicks. 
 - Targeted dependencies can be configured, you can create a second indicator that uses a specific value of a list or table.
-- A keyword `total` is defined to access list, table rows and table column, totals, e.g. `q0024_mad_total` for a table row or column, `q0013_total` for a list. 
+- A keyword `total` is defined to access list, table rows and table column, totals, e.g. `q0024_mad_total` for a table row or column, `q0013_total` for a list. Read more about how to use this operators in expressions in the [functional documentation](https://github.com/Show-your-Heart/ShowYourHeart/wiki/Funcional-documentation#7-group-items-value-access)
 
 CONs:
 
 - The indicator is no longer the smallest structure since we can find complex indicators.
-- Targeted validation is not posible, you cannot add individual validation to each group item.
+- Targeted validation is not possible, you cannot add individual validation to each group item.
 - Validation is triggered only for the last item edited
 
 
 Pending features:
 
 - Add support for column-independant units, validation, condition, formula and indicator type
+
+## Indicators sets (collections)
+
+An indicators set allows to group independent indicators and create as many instances of the collection as the user needs when filling the survey, therefore sets are displayed as accordions and multiple instances can be created with the `Add one` button. An example could be a collection of vehicles that belong to the cooperative, where we need to collect data for each vehicle without prior knowledge of the number of vehicles each cooperative will have (license number, model, color...).
+
+Indicators set support all types of indicators inside them.
+
+### Features and limitations
+
+The current implementation groups related indicators under one set. This design decision has several outcomes:
+
+PROs:
+
+- The implementation is simple.
+- The UX integration is smooth, sets can be generated with a few clicks. 
+- Sets have a conditional field to manage display conditions depending on external indicators.
+- A keyword `set` is defined to access specific fields totals (the sum of all instances), e.g. `q0024_set` for a set where `q0024` collects the price of each vehicle, will gives the total amount spent in vehicles by the cooperative. Read more about how to use this operators in expressions in the [functional documentation](https://github.com/Show-your-Heart/ShowYourHeart/wiki/Funcional-documentation#9-set-indicator-instances-total)
+- Validation is triggered per indicator taking into account current instance.
+
+CONs:
+
+- The indicators sets an upper structure that needs independent configuration and code management that adds a field to the indicator model (`instanceId`) propagating complexity to all the code base related with indicators.
+- Too many instances of a collection may result in performance loss and sets don't have a max number of instances defined or configurable.
+- Each instances has a unique identifier (numbers starting from #1). Once an instance has been deleted the number won't be reused, this might be confusing for end-users but has been considered necessary to manage client-server independency.   
+
+
+Pending features:
+
+- Support dependencies inside a collection, e.g. display the car model only when a car brand has been chosen
 
 --- 
 
