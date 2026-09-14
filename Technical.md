@@ -220,7 +220,7 @@ htmx.onLoad(function() {
 
 1. Update CHANGELOG file usign git-cliff and create a commit in the `develop` branch with conventional commit type "chore"
 2. Merge or PR from `develop` to `main` (you can squash commits)
-3. Create the release version tag in the *develop* branch by running: `git tag vX.X.X` and `git push origin vX.X.X`
+3. Create the release version tag in the **develop** branch by running: `git tag vX.X.X` and `git push origin vX.X.X`
 4. Create a new release in Github by going to the [releases page](https://github.com/Show-your-Heart/ShowYourHeart/releases), add last section of changelog in the description and the version as title. 
 4. Deploy `main` branch to prod server (documented in the [ShowYourHeart-inventory repo](https://github.com/Show-your-Heart/ShowYourHeart-inventory) )
 
